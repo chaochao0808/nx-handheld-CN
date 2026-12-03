@@ -208,14 +208,14 @@ jobs:
         run: sh scripts/gen-ss-credentials.sh
 
       - name: Download prebuilts
-        uses: actions/download-artifact@v7.0.0
+        uses: actions/download-artifact@v8.0.2
         with:
           path: workspace/all/prebuilts/output/
           pattern: prebuilt-*
           merge-multiple: true
 
       - name: Download Cores (tg5040)
-        uses: actions/download-artifact@v7.0.0
+        uses: actions/download-artifact@v8.0.2
         with:
           path: workspace/tg5040/cores/output/
           pattern: core-tg5040-*
@@ -225,7 +225,7 @@ jobs:
         run: make common PLATFORM=tg5040
 
       - name: Download Cores (tg5050)
-        uses: actions/download-artifact@v7.0.0
+        uses: actions/download-artifact@v8.0.2
         with:
           path: workspace/tg5050/cores/output/
           pattern: core-tg5050-*
@@ -267,7 +267,7 @@ jobs:
           fetch-depth: 0
 
       - name: Download Release Artifacts
-        uses: actions/download-artifact@v7.0.0
+        uses: actions/download-artifact@v8.0.2
         with:
           path: releases/
           pattern: release-artifacts*
