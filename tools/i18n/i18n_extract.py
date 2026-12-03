@@ -69,7 +69,8 @@ def extract(root: Path, subdir: str = "", ui_only: bool = True):
             continue
         if subdir and f"/{subdir}/" not in path:
             continue
-        rel = path.split("nx-handheld-main/")[-1]
+        marker = "/workspace/"
+        rel = path[path.index(marker) + 1:] if marker in path else path
 
         lines = f.read_bytes().split(b"\n")
         for i, line in enumerate(lines):

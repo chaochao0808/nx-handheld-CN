@@ -93,7 +93,8 @@ def main() -> int:
             continue
         if args.dir and f"/{args.dir}/" not in path:
             continue
-        rel = path.split("nx-handheld-main/")[-1]
+        marker = "/workspace/"
+        rel = path[path.index(marker) + 1:] if marker in path else path
 
         # Blank out comment and log lines, then run the join over the whole file so
         # a sentence continued on the next line comes out as one string.
