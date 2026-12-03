@@ -1,0 +1,13 @@
+# license: modifies Flycast (https://github.com/flyinghead/flycast), GPL-2.0 (LICENSE); this patch is distributed under the same license.
+diff --git a/core/hw/naomi/naomi_roms.cpp b/core/hw/naomi/naomi_roms.cpp
+--- a/core/hw/naomi/naomi_roms.cpp
++++ b/core/hw/naomi/naomi_roms.cpp
+@@ -40,6 +40,8 @@ const BIOS_t BIOS[] =
+ 		{
+ 			// Sammy version
+ 			{ 0, "bios0.ic23", 0x000000, 0x010000, 0x719b2b0b },
++			// Modern MAME dump: the same 64KB without the writable upper half
++			{ 0, "bios.ic23_l", 0x000000, 0x010000, 0xe5693ce3 },
+ 			//or
+ 			//{ 0, "bios1.ic23", 0x000000, 0x010000, 0xd3e80a9f },
+ 			// Sega version

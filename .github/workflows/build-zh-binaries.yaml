@@ -1,0 +1,49 @@
+---
+name: Build zh-CN binaries
+
+# Builds only the three programs the Chinese localization touches, plus the
+# dictionary. Minutes instead of the hour a full release takes (a release also
+# compiles every libretro core), and it tags/publishes nothing.
+#
+# Use it when the card already runs a recent NX Redux and you just want the
+# translated UI: drop the artifacts over the card's .system tree.
+#
+# Needs an arm64 runner: available to public repositories (and to private ones
+# with the arm runners enabled).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    env:
+      PLATFORM: tg5040
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5.0.0
+
+      - name: Build nextui, settings, show2
+        run: |
+          docker run --rm -v "$PWD/workspace:/root/workspace" \
+            "ghcr.io/loveretro/${PLATFORM}-toolchain:latest" \
+            /bin/bash -c ". ~/.bashrc && cd /root/workspace && for m in nextui settings show2; do (cd all/\$m && make PLATFORM=${PLATFORM}) || exit 1; done"
+
+      - name: Stage artifacts
+        # Same layout as the card: the release packs build/SYSTEM/<platform>/* into
+        # .system/*, so there is no platform folder under .system on the card.
+        run: |
+          mkdir -p out/.system/bin out/.system/i18n out/.system/paks/Tools/Settings.pak
+          cp workspace/all/nextui/build/$PLATFORM/nextui.elf      out/.system/bin/
+          cp workspace/all/show2/build/$PLATFORM/show2.elf        out/.system/bin/
+          cp workspace/all/settings/build/$PLATFORM/settings.elf  out/.system/paks/Tools/Settings.pak/
+          cp skeleton/SYSTEM/i18n/zh_CN.lang                      out/.system/i18n/
+          find out -type f | sort
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: nxredux-zh-${{ env.PLATFORM }}
+          path: out/

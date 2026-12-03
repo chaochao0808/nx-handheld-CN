@@ -1,0 +1,83 @@
+.DS_Store
+.cache
+*.o
+*.so
+!workspace/all/musicplayer/include/fdk_aac/lib/*.so*
+!skeleton/BASE/Emus/**/*.so
+!skeleton/SYSTEM/shared/lib/*.so
+*.elf
+*.dtb
+*.zip
+!skeleton/BASE/Emus/shared/PortMaster/files/*
+!skeleton/SYSTEM/osd-stock/*.zip
+
+build
+releases
+squashfs-root
+toolchains
+libretro-common
+libchdr
+
+# rcheevos source (cloned at build time)
+**/rcheevos/src
+
+**/cores/src
+**/cores/output
+**/boot/output
+**/squashfs/output
+
+**/other/evtest
+**/other/jstest
+**/other/dtc
+**/other/sdl
+**/other/sdl2
+**/other/sdl12-compat
+**/other/unzip60
+**/other/DinguxCommander
+**/other/DinguxCommander-sdl2
+**/other/NextCommander
+**/other/sdl2-drastic/SDL_drastic
+**/other/sdl2-drastic/extra-deps
+**/other/sdl2-drastic/output
+**/other/351files
+**/other/fbset
+**/other/mkbootimg
+**/other/rsce-go
+bl_enable
+bl_disable
+audiomon.elf
+
+**/tmp
+
+# Advanced drastic base files (fetched at build time from trngaje/advanced_drastic)
+skeleton/BASE/Emus/shared/drastic/*
+!skeleton/BASE/Emus/shared/drastic/resources/
+
+workspace/hash.txt
+workspace/version.txt
+workspace/readmes
+compile_commands.json
+BUILD.md
+!.dev/BUILD.md
+# local working notes and scratch, never shipped
+.local/
+skeleton/BASE/Emus/shared/PortMaster/files/.DS_Store
+docs/
+docs/plans/
+workspace/all/common/tests/build/
+.clangd-shim
+scripts/bench/results/**/*.log
+
+# ScreenScraper dev credentials (scripts/gen-ss-credentials.sh)
+workspace/all/scraper/ss_credentials.h
+.env
+
+# third-party prebuilts built from pinned source (workspace/all/prebuilts/*.sh)
+workspace/all/prebuilts/work
+workspace/all/prebuilts/output
+# desktop (macOS) build output
+workspace/desktop/build/
+# desktop build's interrupted fetches (workspace/desktop/Makefile clones into <dir>.tmp)
+workspace/all/minarch/rcheevos/src.tmp
+workspace/all/minarch/libretro-common.tmp
+workspace/all/minarch/libchdr.tmp

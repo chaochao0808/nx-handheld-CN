@@ -1,0 +1,38 @@
+# license: modifies PPSSPP (https://github.com/hrydgard/ppsspp), GPL-2.0-or-later (LICENSE.TXT); this patch is distributed under the same license.
+# retro_cheat_set/retro_cheat_reset ran the cheats right away. minarch applies a .cht's
+# enabled cheats straight after retro_load_game, while PPSSPP is still booting the game
+# and PSP memory isn't mapped, so Run() segfaulted the launch. Run only once booted
+# (CwCheat reloads the file on its own tick anyway).
+diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
+index ae69ea8..e5acdd0 100644
+--- a/libretro/libretro.cpp
++++ b/libretro/libretro.cpp
+@@ -1994,12 +1994,13 @@ void retro_cheat_reset(void) {
+ 
+    g_Config.bReloadCheats = true;
+ 
+-   // Parse and Run the Cheats
++   // Parse and Run the Cheats. Only once the game has booted: before that (minarch
++   // applies a .cht's enabled cheats right after retro_load_game) PSP memory isn't
++   // mapped yet and Run() crashes. CwCheat reloads the file itself once it runs.
+    cheatEngine->ParseCheats();
+-   if (cheatEngine->HasCheats()) {
++   if (PSP_IsInited() && cheatEngine->HasCheats()) {
+       cheatEngine->Run();
+    }
+-
+ }
+ 
+ void retro_cheat_set(unsigned index, bool enabled, const char *code) {
+@@ -2077,9 +2078,9 @@ void retro_cheat_set(unsigned index, bool enabled, const char *code) {
+ 
+    g_Config.bReloadCheats = true;
+ 
+-   // Parse and Run the Cheats
++   // Parse and Run the Cheats, once the game has booted (see retro_cheat_reset)
+    cheatEngine->ParseCheats();
+-   if (cheatEngine->HasCheats()) {
++   if (PSP_IsInited() && cheatEngine->HasCheats()) {
+       cheatEngine->Run();
+    }
+ }
