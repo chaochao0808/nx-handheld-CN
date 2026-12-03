@@ -47,3 +47,5 @@ jobs:
         with:
           name: nxredux-zh-${{ env.PLATFORM }}
           path: out/
+          include-hidden-files: true
+          if-no-files-found: error
