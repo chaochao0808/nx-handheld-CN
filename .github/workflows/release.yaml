@@ -133,7 +133,7 @@ jobs:
         run: make build-core CORE=${{ matrix.core }}
 
       - name: Upload core
-        uses: actions/upload-artifact@v6.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: core-${{ matrix.toolchain }}-${{ matrix.core }}.zip
           path: workspace/${{ env.PLATFORM }}/cores/output/
@@ -168,7 +168,7 @@ jobs:
         run: make build-prebuilt PLATFORM=${{ matrix.toolchain }} PREBUILT=${{ matrix.prebuilt }}
 
       - name: Upload prebuilt
-        uses: actions/upload-artifact@v6.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: prebuilt-${{ matrix.toolchain }}-${{ matrix.prebuilt }}
           path: workspace/all/prebuilts/output/
@@ -245,7 +245,7 @@ jobs:
         run: make package BUILD_TAG=${{ needs.prepare.outputs.next-tag }} RELEASE_NAME=NXRedux-${{ needs.prepare.outputs.next-tag }}
 
       - name: Upload Artifacts
-        uses: actions/upload-artifact@v6.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: release-artifacts
           path: releases/*.zip
