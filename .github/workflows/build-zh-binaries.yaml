@@ -28,7 +28,7 @@ jobs:
       PLATFORM: tg5040
     steps:
       - name: Checkout
-        uses: actions/checkout@v5.0.0
+        uses: actions/checkout@v7.0.1
         with:
           # full history so `git describe --tags` can stamp a version below
           fetch-depth: 0
