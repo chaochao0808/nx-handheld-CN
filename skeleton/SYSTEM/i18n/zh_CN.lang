@@ -1219,3 +1219,26 @@ Extracting binaries...=正在解压可执行文件…
 Extracting libraries...=正在解压库文件…
 Extracting Python libraries...=正在解压 Python 库…
 
+## ---- 游戏内菜单 / 启动前选项编辑器（minarch、options.elf）----
+SAVE & QUIT=保存并退出
+Audio Resampling Quality=音频重采样质量
+# 下面三条是“拼出来的文字”的词根：代码里是 "Clear All Overrides (%d)"、
+# "%u points"、"%u / %u unlocked"，显示时数字已被替换，所以要对词根本身配置。
+Clear All Overrides=清除全部覆盖项
+points=分
+unlocked=已解锁
+1 point=1 分
+16 ms (~60 fps)=16 毫秒（约 60 帧）
+22 ms (~45 fps)=22 毫秒（约 45 帧）
+25 ms (~40 fps)=25 毫秒（约 40 帧）
+33 ms (~30 fps)=33 毫秒（约 30 帧）
+50 ms (~20 fps)=50 毫秒（约 20 帧）
+66 ms (~15 fps)=66 毫秒（约 15 帧）
+100 ms (~10 fps)=100 毫秒（约 10 帧）
+150 ms (~7 fps)=150 毫秒（约 7 帧）
+200 ms (~5 fps)=200 毫秒（约 5 帧）
+300 ms=300 毫秒
+450 ms=450 毫秒
+600 ms=600 毫秒
+Settings' button for it is used by another shortcut here.=该功能要用的「设置」键已被其他快捷键占用。
+

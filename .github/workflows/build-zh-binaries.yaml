@@ -1,12 +1,17 @@
 ---
 name: Build zh-CN binaries
 
-# Builds only the three programs the Chinese localization touches, plus the
+# Builds only the programs the Chinese localization touches, plus the
 # dictionary. Minutes instead of the hour a full release takes (a release also
 # compiles every libretro core), and it tags/publishes nothing.
 #
 # Use it when the card already runs a recent NX Redux and you just want the
 # translated UI: drop the artifacts over the card's .system tree.
+#
+# The list is: the launcher (nextui), the Settings pak, the boot splash/standby
+# screen (show2), the in-game menu (minarch), and the pre-launch emulator
+# options editor (emu-options -> options.elf). The last two reuse
+# common/api.c, so a rebuild is what makes their labels go through I18N_tr.
 #
 # Needs an arm64 runner: available to public repositories (and to private ones
 # with the arm runners enabled).
@@ -24,22 +29,46 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5.0.0
+        with:
+          # full history so `git describe --tags` can stamp a version below
+          fetch-depth: 0
 
-      - name: Build nextui, settings, show2
+      - name: Stamp build metadata
+        # minarch's Makefile reads ../../hash.txt and ../../version.txt for the
+        # Frontend version line; `make setup` normally writes both, and this job
+        # deliberately skips setup (no cores, no drastik download).
+        run: |
+          git rev-parse --short HEAD > workspace/hash.txt
+          version="$(git describe --tags --abbrev=0 2>/dev/null || echo v0.0.0)"
+          echo "$version" > workspace/version.txt
+          cat workspace/hash.txt workspace/version.txt
+
+      - name: Build nextui, settings, show2, minarch, options
+        # nextui comes first: its dependency rules install msettings.h,
+        # gametimedb.h and librcheevos.a into the toolchain prefix that minarch
+        # and emu-options link against. minarch then clones libretro-common and
+        # libchdr itself (see workspace/all/minarch/Makefile).
         run: |
           docker run --rm -v "$PWD/workspace:/root/workspace" \
             "ghcr.io/loveretro/${PLATFORM}-toolchain:latest" \
-            /bin/bash -c ". ~/.bashrc && cd /root/workspace && for m in nextui settings show2; do (cd all/\$m && make PLATFORM=${PLATFORM}) || exit 1; done"
+            /bin/bash -c ". ~/.bashrc && cd /root/workspace && for m in nextui settings show2 minarch emu-options; do (cd all/\$m && make PLATFORM=${PLATFORM}) || exit 1; done"
 
       - name: Stage artifacts
         # Same layout as the card: the release packs build/SYSTEM/<platform>/* into
         # .system/*, so there is no platform folder under .system on the card.
+        # optional-libs/ holds the shared objects minarch's build copied next to
+        # its elf; the card already ships them, so copy these only if the new
+        # minarch.elf refuses to start with a loader error.
         run: |
-          mkdir -p out/.system/bin out/.system/i18n out/.system/paks/Tools/Settings.pak
-          cp workspace/all/nextui/build/$PLATFORM/nextui.elf      out/.system/bin/
-          cp workspace/all/show2/build/$PLATFORM/show2.elf        out/.system/bin/
-          cp workspace/all/settings/build/$PLATFORM/settings.elf  out/.system/paks/Tools/Settings.pak/
-          cp skeleton/SYSTEM/i18n/zh_CN.lang                      out/.system/i18n/
+          mkdir -p out/.system/bin out/.system/i18n out/.system/paks/Tools/Settings.pak out/optional-libs/lib
+          cp workspace/all/nextui/build/$PLATFORM/nextui.elf        out/.system/bin/
+          cp workspace/all/show2/build/$PLATFORM/show2.elf          out/.system/bin/
+          cp workspace/all/minarch/build/$PLATFORM/minarch.elf      out/.system/bin/
+          cp workspace/all/emu-options/build/$PLATFORM/options.elf  out/.system/bin/
+          cp workspace/all/settings/build/$PLATFORM/settings.elf    out/.system/paks/Tools/Settings.pak/
+          cp skeleton/SYSTEM/i18n/zh_CN.lang                        out/.system/i18n/
+          find workspace/all/minarch/build/$PLATFORM -maxdepth 1 -name '*.so*' \
+            -exec cp {} out/optional-libs/lib/ \;
           find out -type f | sort
 
       - name: Upload artifacts

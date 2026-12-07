@@ -81,3 +81,7 @@ workspace/desktop/build/
 workspace/all/minarch/rcheevos/src.tmp
 workspace/all/minarch/libretro-common.tmp
 workspace/all/minarch/libchdr.tmp
+# throwaway clone used to diff this tree against an upstream tag
+.tmp-v251
+# Python bytecode from the tools/i18n scripts
+__pycache__/
