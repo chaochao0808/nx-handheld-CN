@@ -1242,3 +1242,17 @@ unlocked=已解锁
 600 ms=600 毫秒
 Settings' button for it is used by another shortcut here.=该功能要用的「设置」键已被其他快捷键占用。
 
+## ---- 模拟器设置：各选项的说明文字（说明区最多显示两行，译文压在两行内）----
+Shader / Emulator Settings Preset=着色器 / 模拟器预设
+Grid simulates an LCD grid.\nLine simulates CRT scanlines.\nEffects usually look best at native scaling.=网格模拟 LCD 像素格，线条模拟 CRT 扫描线。\n原生缩放下效果最佳。
+Choose what should be used as a\nreference for the frame rate.\n"Native" uses the emulator frame rate,\n"Screen" uses the frame rate of the screen,\n"Emulated" follows the game's own timing\n(GPU cores).=帧率的参照标准：\n原生=模拟器帧率，屏幕=屏幕刷新率，模拟=游戏自身时序。
+Over- or underclock the CPU to prioritize\npure performance or power savings.=调整 CPU 频率，\n在性能与省电之间取舍。
+Show frames per second, cpu load,\nresolution, and scaler information.=显示帧率、CPU 占用、\n分辨率与缩放信息。
+Fast forward will not exceed the\nselected speed (but may be less\ndepending on game and emulator).=快进不会超过所选速度，\n实际可能更低（取决于游戏和模拟器）。
+Enable in-memory rewind buffer.\nMust set a shortcut to access rewind during gameplay.\nUses extra CPU and memory.=开启内存倒退缓冲，需设快捷键才能在游戏中倒退。\n会额外占用 CPU 和内存。
+Memory reserved for rewind snapshots.\nIncrease for longer rewind times.=倒退快照占用的内存，\n调大可倒退更久。
+Interval between rewind snapshots.\nShorter intervals improve smoothness during rewind,\nbut increase CPU and memory usage.=倒退快照的间隔，越短倒退越顺畅，\n但更耗 CPU 和内存。
+LZ4 acceleration used for rewind snapshots.\nLower values compress more but use more CPU.=倒退快照的 LZ4 加速档位，\n越低压缩越好但更耗 CPU。
+Load a premade shaders/emulators config.\nTo try out a preset, exit the game without saving settings!=载入预设的着色器/模拟器配置。\n试用后退出游戏时请勿保存设置！
+This will scale images x times,\nscreen scales to screens resolution (can hit performance)=按倍数放大画面；\n“屏幕”按屏幕分辨率缩放（可能影响性能）。
+
